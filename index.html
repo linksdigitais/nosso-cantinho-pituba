@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#f5ebe5">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guia de Projeto - Nosso Cantinho Pituba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Noto+Serif:wght@400;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Guia de Projeto Nosso Cantinho Pituba. Emily Marques Arquitetura. Mesmo visual do guia Studio Paula. */
+:root{color-scheme:only light;--bg:light-dark(#f2e8e1,#1a1510);--card:light-dark(#fdf8f5,#231c17);--ink:light-dark(#2e2420,#ece6d6);--soft:light-dark(#7a6a62,#b5a99f);--oli:#8c5a44;--oli2:light-dark(#8c5a44,#c9906e);--sal:#b87258;--ceu:#c9b4ae;--azul:#a06040;--mad:#b87258;--are:#e0d0c8;--line:light-dark(#dcc8be,#3a3028)}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Droid Serif","Noto Serif",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Roxborough CF","Playfair Display",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,48px);color:var(--oli2)}
+.hand{font-family:"Beth Ellen",cursive;font-size:21px;color:var(--mad);line-height:1.6}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{max-width:62ch;color:var(--soft)}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ceu);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style id="anim">
+/* ANIMAÇÕES: a página vai "se revelando" como uma trilha de expedição. */
+#trail{position:fixed;top:0;left:0;height:4px;width:100%;z-index:40;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#839780,#505b32 60%,#c2a17c);pointer-events:none}
+.js-anim .rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js-anim .rv.l{transform:translateX(-46px)}.js-anim .rv.r{transform:translateX(46px)}
+.js-anim .rv.pop{transform:translateY(26px) scale(.86) rotate(var(--rot,-3deg));transition-timing-function:cubic-bezier(.34,1.56,.64,1)}
+.js-anim .rv.zoom{transform:scale(.92);filter:blur(6px);transition-property:opacity,transform,filter}
+.js-anim .rv.in{opacity:1;transform:none;filter:none}
+.js-anim .hand.rv{clip-path:inset(0 100% 0 0);transform:none;opacity:1;transition:clip-path 1.3s cubic-bezier(.6,.1,.2,1) var(--d,0s)}
+.js-anim .hand.rv.in{clip-path:inset(0 -8% 0 0)}
+/* topo */
+.hero .in>*{animation:sobe 1s cubic-bezier(.2,.7,.2,1) both}
+.hero .in>*:nth-child(1){animation-delay:.15s}.hero .in>*:nth-child(2){animation-delay:.35s}.hero .in>*:nth-child(3){animation-delay:.55s}.hero .in>*:nth-child(4){animation-delay:.75s}.hero .in>*:nth-child(5),.hero .in>*:nth-child(6){animation-delay:.95s}
+@keyframes sobe{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.hero img{will-change:transform}
+.folhas{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.folhas svg{position:absolute;top:-60px;width:var(--s,28px);height:auto;opacity:.85;animation:cai var(--t,14s) linear var(--w,0s) infinite}
+@keyframes cai{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(40px,25vh) rotate(90deg)}50%{transform:translate(-20px,50vh) rotate(170deg)}75%{transform:translate(50px,75vh) rotate(260deg)}100%{transform:translate(0,110vh) rotate(360deg)}}
+.cta{transition:transform .25s,box-shadow .25s}.cta:hover{transform:translateY(-3px);box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+/* carta: aquarela flutuando */
+.carta figure img{animation:boia 6s ease-in-out infinite}
+@keyframes boia{50%{transform:translateY(-10px) rotate(-.6deg)}}
+/* mapa: pontos pulsando, convidando ao toque */
+.hot::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #e9d3b1;animation:pulsa 2.2s ease-out infinite;animation-delay:calc(var(--i,0)*.3s)}
+@keyframes pulsa{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.7);opacity:0}}
+.zpanel{animation:troca .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes troca{from{opacity:.2;transform:translateY(12px)}}
+.zones button{transition:background .25s,color .25s,transform .25s}.zones button:hover{transform:translateY(-2px)}
+/* cartões e amostras */
+.card{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s,opacity .8s}
+.card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 22px 40px -22px rgba(60,60,30,.55)}
+.js-anim .card.rv.in:hover{transform:translateY(-6px) rotate(-.4deg)}
+.sw{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
+.sw:hover,.js-anim .sw.rv.in:hover{transform:translateY(-6px) rotate(var(--rot,-2deg)) scale(1.04);box-shadow:0 16px 30px -18px rgba(60,60,30,.6)}
+.slide img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.slide:hover img{transform:scale(1.04)}
+.chip,.pairs button{transition:background .25s,color .25s,transform .25s}.chip:hover,.pairs button:hover{transform:translateY(-2px)}
+.mood img{transition:transform .6s}.mood img:hover{transform:scale(1.02) rotate(.5deg)}
+.pr{transition:transform .3s}.pr:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.js-anim .rv,.js-anim .hand.rv{opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}.folhas{display:none}#trail{display:none}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px)}
+.brand{font-family:"Roxborough CF","Playfair Display",Georgia,serif;font-size:23px;color:var(--oli2);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.brand-icon{flex:none;width:32px;height:32px;color:var(--oli2)}
+.mono{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--oli2);display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:15px;color:var(--oli2)}
+.brand-txt{line-height:1.1}.brand small{display:block;font-family:"Droid Serif","Noto Serif",serif;font-size:11.5px;color:var(--soft);margin-top:2px}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-size:14.5px;font-weight:600;padding:10px 12px;border-radius:99px;color:var(--soft)}
+.links a:hover{background:var(--card);color:var(--ink)}
+@media(max-width:700px){.nav .wrap{gap:14px}}
+</style>
+<nav class="nav"><div class="wrap">
+<a class="brand" href="#inicio"><span class="mono" aria-hidden="true">EM</span><span class="brand-txt">Emily Marques<small>arquitetura</small></span></a>
+<div class="links"><a href="#carta">Carta</a><a href="#mapa">Cada canto</a><a href="#ambientes">Ambientes</a><a href="#compras">Lista de compras</a><a href="#sobmedida">Sob medida</a><a href="#cores">Cores</a><a href="#executivo">Projeto executivo</a><a href="#contato">Contato</a></div>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:min(88vh,760px);display:grid;align-items:end;color:#fbf7ee;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:drift 18s ease-out forwards}
+@keyframes drift{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,12,.05) 30%,rgba(20,24,12,.78))}
+.hero .in{position:relative;z-index:1;padding:clamp(28px,6vw,72px) max(5vw,16px);max-width:1240px;margin:0 auto;width:100%}
+.hero .hand{color:#e9d3b1;font-size:clamp(30px,3.8vw,44px)}
+.hero h1{font-size:clamp(44px,8vw,96px);margin:.1em 0 .2em}
+.hero p{max-width:52ch;font-size:15px;color:#e9d3b1;margin:0 0 22px}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;background:#fbf7ee;color:#2b2f22;font-weight:800;text-decoration:none}
+.cta.alt{background:transparent;color:#fbf7ee;border:1.5px solid rgba(251,247,238,.6);margin-left:8px}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.02em;padding:6px 12px;border-radius:99px;background:rgba(251,247,238,.16);border:1px solid rgba(251,247,238,.3)}
+@media(max-width:600px){.cta.alt{margin:10px 0 0}}
+</style>
+<header class="hero" id="inicio">
+<img src="img/p2.jpg" alt="Render da sala com sofá claro, painel da TV e o canto de jantar junto à janela">
+<div class="in">
+<span class="tag">Guia de Projeto · Projeto de interiores</span>
+<div class="hand" style="margin-top:18px">Nosso Cantinho</div>
+<h1>Pituba</h1>
+<p>Sala, jantar e canto gourmet integrados, em terracota, madeira clara e pedra. Aqui estão as nossas indicações de mobiliário, iluminação, decoração e cores para tirar o projeto do papel.</p>
+<a class="cta" href="#compras">Ver lista de compras →</a><a class="cta alt" href="#mapa">Explorar cada canto</a>
+</div>
+</header>
+
+<style>
+.carta{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.carta .txt p{margin:0 0 14px}
+.carta .assin{font-family:"Beth Ellen",cursive;font-size:22px;line-height:1.7;color:var(--oli2);margin-top:8px}
+.carta figure{margin:0;position:relative}
+.carta figure img{width:100%;border-radius:24px;display:block;box-shadow:0 20px 50px -24px rgba(40,40,20,.5)}
+.note{font-size:14px;color:var(--soft);border-left:3px solid var(--sal);padding:4px 0 4px 14px;margin-top:22px;font-style:italic}
+@media(max-width:820px){.carta{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="carta"><div class="wrap carta">
+<div class="txt">
+<div class="hand">Olá,</div>
+<h2 style="margin:6px 0 20px">Bem-vindos ao Nosso Cantinho</h2>
+<p>Este Guia de Projeto, junto com todos os desenhos anexos, reúne as informações que você precisa para tirar do papel o <b>Nosso Cantinho Pituba</b>.</p>
+<p>Aqui você encontra nossas <b>sugestões</b> e <b>indicações</b> de mobiliário, decoração e cores. No material anexo estão todos os desenhos necessários para executar a obra. Leia com atenção e, em caso de dúvida, pode entrar em contato.</p>
+<p>Foi um prazer pensar cada cantinho deste espaço com você. Esperamos repetir essa parceria no futuro, com novos projetos.</p>
+<div class="assin">Com carinho,<br><span style="white-space:nowrap">Emily Marques Arquitetura.</span></div>
+</div>
+<figure><img src="img/p8.jpg" alt="Render da mesa de jantar com cadeiras claras, pendente de globos e parede de pedra"></figure>
+</div></section>
+
+<style>
+#mapa{background:var(--oli);color:#f1ecdf}
+#mapa h2{color:#f1ecdf}#mapa .lead{color:#d6d8c2}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:32px;align-items:start}
+.plan{position:relative;margin:0 auto;width:100%}
+.plan img{width:100%;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.legs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.legs h4{margin:0 0 6px;font:600 12.5px/1.3 "Noto Serif",serif;letter-spacing:.08em;text-transform:uppercase;color:#e9d3b1}
+.legs h4.luz{color:#b9d3ad}
+.legs ol{list-style:none;margin:0;padding:0;font-size:14.5px;line-height:1.5;color:#f1ecdf}
+.legs li{display:flex;gap:8px;align-items:flex-start;margin-bottom:5px}
+.legs li b{flex:none;width:22px;height:22px;border-radius:50%;background:#9A583F;border:2px solid #fff;color:#fff;font:700 11px/18px Arial,sans-serif;text-align:center}
+.legs li b.luz{background:#547A50}
+.plan img{border-radius:18px}
+.hot{position:absolute;width:4.4%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;background:transparent;box-shadow:0 0 0 0 rgba(233,211,177,.9);transition:box-shadow .25s}
+.hot:hover,.hot.on{box-shadow:0 0 0 6px rgba(233,211,177,.95)}
+.hot{background:#9A583F;border:3px solid #fff;color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+.hot span{font-weight:700;font-size:clamp(11px,1.3vw,18px);line-height:1;font-family:Arial,sans-serif}
+.zones{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.zones button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(241,236,223,.35);background:transparent;color:#f1ecdf;font-weight:600;font-size:14.5px}
+.zones button.on{background:#f1ecdf;color:var(--oli)}
+.zpanel{background:rgba(255,255,255,.08);border:1px solid rgba(241,236,223,.18);border-radius:22px;padding:22px}
+.zpanel h3{font-size:28px;margin-bottom:8px}
+.zpanel p{margin:0 0 14px;color:#dcdec9}
+.zitems{margin:0;padding-left:20px;color:#f1ecdf;font-size:15px;line-height:1.8}
+.zitems li::marker{color:#e9d3b1}
+.zpanel img{width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:14px;margin-top:16px;display:block}
+@media(max-width:820px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="mapa"><div class="wrap">
+<div class="hand" style="color:#e9d3b1">Cada cantinho pensado</div>
+<h2 style="margin-top:6px">Cada canto, item por item</h2>
+<p class="lead">Escolha um ambiente para ver a imagem numerada. Os números <b style="color:#e3b49a">terracota</b> são mobiliário e acabamentos, e os <b style="color:#b9d3ad">verdes</b> são luminárias.</p>
+<div class="mapgrid">
+<div class="plan" id="plan"><img id="zimg" src="img/p1m.jpg" alt="Imagem numerada do ambiente escolhido"></div>
+<div><div class="zones" id="zones"></div><div class="zpanel" id="zpanel"></div></div>
+</div>
+</div></section>
+
+<style>
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:28px;scrollbar-width:thin}
+.slide{flex:0 0 min(86%,980px);scroll-snap-align:center;margin:0;background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.slide img{width:100%;height:auto;display:block;object-fit:fill}
+.slide figcaption{padding:18px 22px 22px}
+.slide h3{font-size:26px;color:var(--oli2)}
+.slide p{margin:6px 0 0;color:var(--soft);max-width:70ch}
+.galnav{display:flex;gap:8px;justify-content:flex-end}
+.galnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
+.small{font-size:13px;color:var(--soft)}
+.galwrap{position:relative}
+.gbtn{position:absolute;z-index:3;top:var(--gt,40%);transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:var(--oli);color:#f1ecdf;font-size:26px;font-weight:700;line-height:1;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:background .2s}
+.gbtn:hover{background:var(--sal)}.gbtn.l{left:12px}.gbtn.r{right:12px}
+</style>
+<section class="band" id="ambientes"><div class="wrap">
+<div style="display:flex;align-items:end;gap:16px;flex-wrap:wrap"><div style="flex:1"><div class="hand">Um lar para chamar de seu</div><h2 style="margin-top:6px">Os ambientes</h2></div>
+</div>
+<div class="galwrap"><button class="gbtn l" id="prev" aria-label="Ambiente anterior">‹</button><div class="gal" id="gal"></div><button class="gbtn r" id="next" aria-label="Próximo ambiente">›</button></div>
+<p class="small">*Imagens meramente ilustrativas.</p>
+</div></section>
+
+
+<style>
+#compras{background:var(--card)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:26px 0 8px}
+.chip{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14.5px}
+.chip.on{background:var(--oli);border-color:var(--oli);color:#f1ecdf}
+.prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);font-weight:600}
+.meter{width:120px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--sal);transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.card.done{opacity:.62}
+.pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#fff;scrollbar-width:none}
+.pics a{flex:0 0 100%;scroll-snap-align:start;position:relative;display:block}
+.pics img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:#fff}
+.pics .op{position:absolute;left:12px;bottom:12px;background:rgba(43,47,34,.82);color:#fff;font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px}
+.pics .nophoto{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:20px;color:#6a6c5c;font-size:14px;background:#f6f2e8}
+.picwrap{position:relative}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:var(--oli);color:#f1ecdf;font-size:20px;font-weight:800;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:2}
+.arr:hover{background:var(--sal)}.arr.l{left:10px}.arr.r{right:10px}.arr[disabled]{opacity:0;pointer-events:none}
+.dots{display:flex;gap:6px;justify-content:center;padding:10px 0 0}
+.dots b{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots b.on{background:var(--oli2)}
+.body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.zone{font-size:13px;font-weight:700;color:var(--sal)}
+.card h3{font-size:23px}
+.desc{margin:0;color:var(--soft);font-size:15px}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.facts span{font-size:13px;padding:5px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.facts b{font-weight:800}
+.buy{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.buy a{flex:1 1 30%;min-height:44px;display:grid;place-items:center;text-align:center;padding:6px 8px;border-radius:12px;background:#e3ead8;border:1.5px solid var(--oli);color:var(--oli);text-decoration:none;font-weight:700;font-size:13.5px;line-height:1.2}
+.buy a small{display:block;font-weight:600;opacity:.8;font-size:12px}
+.buy{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+.buy a{min-width:0;padding:8px 10px;overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+.buy a small{overflow-wrap:anywhere;line-height:1.25;margin-top:2px}
+.buy a:hover{background:var(--oli);color:#fff}
+.check{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;min-height:44px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--oli)}
+.empty{padding:30px;text-align:center;color:var(--soft)}
+@media(max-width:600px){.prog{margin-left:0;width:100%}}
+</style>
+<section class="band" id="compras"><div class="wrap">
+<div class="hand">Achados para o Cantinho</div>
+<h2 style="margin-top:6px">Lista de compras</h2>
+<p class="lead">Uma seleção de móveis e objetos à venda que se encaixam na proposta. Deslize as fotos para ver as opções e toque no botão da loja para abrir o anúncio. As imagens são de referência: cores e acabamentos devem seguir a paleta de cores.</p>
+<p class="note" style="margin-top:12px">Os preços mudam com frequência: confira valor, medidas e avaliações no anúncio antes de comprar. Os itens feitos sob medida estão logo abaixo, na seção Sob medida.</p>
+<div class="toolbar" id="filters"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+#sobmedida{background:var(--bg)}
+.sobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-top:24px}
+.sob{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.sob h3{font-size:20px;color:var(--oli2);margin-bottom:6px}
+.sob p{margin:0 0 10px;color:var(--soft);font-size:14.5px}
+.sob span{display:inline-block;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--are);color:var(--oli)}
+</style>
+<section class="band" id="sobmedida"><div class="wrap">
+<div class="hand">Feito para este espaço</div>
+<h2 style="margin-top:6px">Sob medida</h2>
+<p class="lead">Estes itens não se compram prontos: leve as imagens e o projeto executivo ao profissional indicado para fazer o orçamento. As medidas finais saem do projeto de marcenaria.</p>
+<div class="sobs"><div class="sob"><h3>Canto alemão</h3><p>Banco em L encostado na parede e no canto, com 40 cm de profundidade.</p><span>Marceneiro</span></div><div class="sob"><h3>Armários do canto gourmet</h3><p>Armários suspensos, prateleira com LED, armário inferior e nicho para a cervejeira.</p><span>Marceneiro</span></div><div class="sob"><h3>Bancada do gourmet</h3><p>Pedra apoiada sobre o armário inferior.</p><span>Marmoraria</span></div><div class="sob"><h3>Painel da TV</h3><p>Moldura em pedra ao redor da TV. Pode ser porcelanato.</p><span>Marmoraria ou revestimento</span></div><div class="sob"><h3>Ripado</h3><p>Painel ripado ao lado da TV, com prateleira iluminada.</p><span>Marceneiro</span></div><div class="sob"><h3>Espelho meia-lua</h3><p>Espelho alto em meia-lua ao lado do sofá.</p><span>Vidraçaria</span></div><div class="sob"><h3>Forro terracota</h3><p>Parte rebaixada do teto da sala, com LED indireto em volta: gesso ou MDF, o que sair mais barato.</p><span>Gesseiro ou marceneiro</span></div><div class="sob"><h3>Parede nova</h3><p>Parede em gesso depois da poltrona, fechando o canto gourmet. Pintada.</p><span>Gesseiro</span></div></div>
+</div></section>
+
+<style>
+.pal{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:24px auto 0;max-width:1000px}.pal .sw{flex:0 1 158px}
+.sw{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-align:center}
+.sw .c{height:64px}
+.sw .t{padding:10px 12px 12px;font-size:13px;line-height:1.4;color:var(--soft)}
+.sw h3{font-size:17px;color:var(--ink);margin-bottom:3px}
+.subt{font-size:clamp(24px,3vw,30px);color:var(--oli2);text-align:center;margin-top:44px}
+.sw .cod{font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--oli2);margin-bottom:4px}
+.mood{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:44px}
+.mood img{width:100%;border-radius:22px;display:block}
+@media(max-width:820px){.mood{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="cores" style="background:color-mix(in srgb,var(--are) 70%,var(--bg))"><div class="wrap">
+<div class="hand">Amostras do projeto</div>
+<h2 style="margin-top:6px">Paleta de cores</h2>
+<p class="lead">As cores abaixo seguem o projeto 3D. Leve o nome de cada uma à loja de tintas e teste uma amostra antes de pintar.</p>
+<div class="pal" id="pal"></div>
+<h3 class="subt">Acabamentos</h3>
+<p class="lead" style="text-align:center;margin-left:auto;margin-right:auto">Recortes do 3D, só como referência de cor e textura.</p>
+<div class="pal" id="mdf"></div>
+<div class="mood"><img src="img/p1.jpg" alt="Render da parede da TV com a onda terracota pintada, painel em pedra e ripado">
+<div><h3 style="font-size:28px;color:var(--oli2);margin-bottom:10px">Antes de executar</h3>
+<p class="lead" style="margin:0 0 12px">Teste uma amostra na parede, porque a cor muda com a luz do ambiente. A onda terracota é pintura, não painel: marque o desenho na parede antes de pintar.</p>
+<p class="lead" style="margin:0 0 12px">Todas as portas são pintadas de branco.</p>
+<p class="lead" style="margin:0">Confira medidas e acabamentos de toda a marcenaria no projeto executivo antes de executar.</p></div></div>
+</div></section>
+
+<style>
+#executivo{background:var(--bg)}
+.exec-box{margin:30px auto 0;max-width:820px;background:var(--card);border:1.5px dashed var(--line);border-radius:26px;padding:clamp(28px,5vw,48px) clamp(18px,4vw,40px);text-align:center}
+.spin{width:58px;height:58px;margin:0 auto 18px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--oli2);border-right-color:var(--sal);animation:girar 1.1s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+.exec-box h3{font-size:clamp(22px,3vw,28px);color:var(--oli2);margin-bottom:8px}
+.exec-box p{color:var(--soft);font-size:15.5px;line-height:1.55;max-width:52ch;margin:0 auto}
+.exec-box .dots{display:inline-block!important;width:1.1em;text-align:left;margin:0!important;font-size:inherit!important}.dots::after{content:"";animation:pts 1.6s steps(4) infinite}
+@keyframes pts{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.prs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px;text-align:left}
+.pr{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);color:var(--soft);font-size:14px;opacity:.85}
+.pr svg{flex:none;width:22px;height:22px;color:var(--sal)}
+.pr small{display:block;font-size:11.5px;color:var(--mad);font-weight:600;letter-spacing:.03em}
+</style>
+<section class="band" id="executivo"><div class="wrap" style="text-align:center">
+<div class="hand">Pranchas técnicas</div>
+<h2 style="margin-top:6px">Projeto executivo</h2>
+<p class="lead" style="margin-left:auto;margin-right:auto">Aqui você vai encontrar todas as pranchas do projeto executivo, prontas para visualizar e baixar.</p>
+<div class="exec-box" role="status">
+<div class="spin" aria-hidden="true"></div>
+<h3>Aguarde, seu projeto está em <span style="white-space:nowrap">andamento<span class="dots"></span></span></h3>
+<p>Nossa equipe está desenvolvendo as pranchas com todo o cuidado. Assim que estiverem prontas, elas aparecerão neste espaço.</p>
+<div class="prs">
+<div class="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><div>Planta baixa<small>em breve</small></div></div>
+<div class="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><div>Layout e mobiliário<small>em breve</small></div></div>
+<div class="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><div>Marcenaria<small>em breve</small></div></div>
+<div class="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><div>Pintura e revestimentos<small>em breve</small></div></div>
+<div class="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><div>Iluminação e elétrica<small>em breve</small></div></div>
+<div class="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><div>Detalhamentos<small>em breve</small></div></div>
+</div>
+</div>
+</div></section>
+
+<style>
+footer{background:#8c5a44;color:#f1ecdf}
+.foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer h2{color:#f1ecdf;font-size:clamp(28px,3.6vw,40px)}
+footer p{margin:6px 0;color:#dcdec9;font-size:15px}
+footer b{color:#fff}
+.ig{display:inline-flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;color:#f1ecdf;text-decoration:none;font-weight:600}
+.ig svg{width:44px;height:44px;padding:10px;border-radius:50%;background:rgba(241,236,223,.14);border:1px solid rgba(241,236,223,.3);transition:background .2s}
+.ig:hover svg{background:var(--sal)}
+.disc{margin-top:36px;padding-top:22px;border-top:1px solid rgba(241,236,223,.2);font-size:13.5px;color:#cfd2bb;font-style:italic;max-width:90ch}
+@media(max-width:820px){.foot{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band" id="contato"><div class="wrap">
+<div class="foot">
+<div>
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:10px"><span class="mono" style="width:52px;height:52px;font-size:22px;color:#f1ecdf;border-color:#f1ecdf" aria-hidden="true">EM</span><span style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(22px,3vw,32px);color:#f1ecdf;line-height:1">Emily Marques</span></div>
+<h2>Seu cantinho materializado</h2><div class="hand" style="color:#e9d3b1;margin-top:8px">Entre em contato</div></div>
+<div><p><b>Emily Marques</b><br>Arquitetura</p><p>Residencial, comercial e interiores</p></div>
+<div><p><b>Projeto</b></p><p>Nosso Cantinho Pituba<br><b>Emily Marques</b></p></div>
+</div>
+<p class="disc">*Este Guia de Projeto tem caráter orientativo e serve para nortear as escolhas do cliente. Não é um documento técnico, contratual ou definitivo. Antes da execução, é fundamental validar medidas, materiais, disponibilidade e viabilidade com os profissionais responsáveis por cada etapa (marceneiro, eletricista, mestre de obras, entre outros), que poderão indicar as melhores opções para o caso.</p>
+</div></footer>
+
+<script>
+{
+const ZONES=[{"id": "sala", "name": "Sala: TV e poltrona", "img": "img/p1m.jpg", "txt": "A parede da TV tem a onda pintada em terracota, o painel em pedra ao redor da TV e o ripado com prateleira iluminada. Depois da poltrona, uma parede nova em gesso fecha o canto gourmet.", "m": [{"n": 1, "t": "M", "nome": "Sapateira estreita", "txt": "Fininha, abre e fecha para os sapatos.", "x": 10.4, "y": 59.6}, {"n": 2, "t": "M", "nome": "Painel da TV em pedra", "txt": "Pode ser porcelanato.", "x": 45.2, "y": 38.6}, {"n": 3, "t": "M", "nome": "Aparador suspenso", "txt": "Pronto ou de marcenaria.", "x": 32.9, "y": 67.4}, {"n": 4, "t": "M", "nome": "Ripado", "txt": "Com prateleira no alto.", "x": 58.6, "y": 41.0}, {"n": 5, "t": "M", "nome": "Onda pintada", "txt": "Terracota, é pintura.", "x": 8.5, "y": 28.3}, {"n": 6, "t": "M", "nome": "Poltrona", "txt": "Com uma planta atrás.", "x": 58.9, "y": 71.3}, {"n": 7, "t": "M", "nome": "Parede nova em gesso", "txt": "Fecha o canto gourmet.", "x": 67.7, "y": 32.2}], "l": [{"n": 1, "t": "L", "nome": "Perfis de LED de sobrepor", "txt": "Sem rebaixar o gesso.", "x": 36.5, "y": 17.9}, {"n": 2, "t": "L", "nome": "Fita de LED do aparador", "txt": "Embaixo do aparador.", "x": 41.7, "y": 73.0}, {"n": 3, "t": "L", "nome": "Fita de LED da prateleira", "txt": "Na prateleira do ripado.", "x": 49.5, "y": 33.7}]}, {"id": "sofa", "name": "Sala: sofá e espelho", "img": "img/p3m.jpg", "txt": "Atrás do sofá em L, a onda é pintura. A parte terracota do teto é rebaixada em gesso ou MDF, com LED indireto em volta, e o spot ilumina os quadros.", "m": [{"n": 1, "t": "M", "nome": "Pintura atrás do sofá", "txt": "Onda em terracota.", "x": 45.6, "y": 47.4}, {"n": 2, "t": "M", "nome": "Forro rebaixado", "txt": "Gesso ou MDF pintado.", "x": 41.7, "y": 12.7}, {"n": 3, "t": "M", "nome": "Espelho meia-lua", "txt": "", "x": 28.6, "y": 29.3}, {"n": 4, "t": "M", "nome": "Mesinha lateral", "txt": "", "x": 27.3, "y": 62.5}, {"n": 5, "t": "M", "nome": "Sofá em L", "txt": "", "x": 78.1, "y": 74.2}, {"n": 6, "t": "M", "nome": "Mesa de centro", "txt": "", "x": 59.9, "y": 81.1}, {"n": 7, "t": "M", "nome": "Tapete", "txt": "", "x": 31.2, "y": 88.4}], "l": [{"n": 1, "t": "L", "nome": "Spot", "txt": "Ilumina os quadros.", "x": 59.4, "y": 19.5}, {"n": 2, "t": "L", "nome": "Plafon", "txt": "De sobrepor.", "x": 61.2, "y": 5.4}, {"n": 3, "t": "L", "nome": "LED indireto", "txt": "Em volta do forro.", "x": 23.4, "y": 5.9}]}, {"id": "integrado", "name": "Sala e jantar", "img": "img/p2m.jpg", "txt": "Da sala se vê o jantar junto à janela, com o canto alemão em L. O espelho meia-lua amplia o ambiente.", "m": [{"n": 1, "t": "M", "nome": "Sofá em L", "txt": "2,50 m.", "x": 81.4, "y": 72.3}, {"n": 2, "t": "M", "nome": "Mesa de centro", "txt": "", "x": 44.9, "y": 90.8}, {"n": 3, "t": "M", "nome": "Espelho meia-lua", "txt": "", "x": 76.5, "y": 41.0}, {"n": 4, "t": "M", "nome": "Mesinhas laterais", "txt": "", "x": 69.0, "y": 59.8}, {"n": 5, "t": "M", "nome": "Tapete", "txt": "", "x": 27.3, "y": 88.4}, {"n": 6, "t": "M", "nome": "Canto alemão", "txt": "Banco em L.", "x": 62.2, "y": 57.1}, {"n": 7, "t": "M", "nome": "Forro em gesso", "txt": "Rebaixado na parte terracota.", "x": 65.1, "y": 6.8}], "l": [{"n": 1, "t": "L", "nome": "Pendente", "txt": "Sobre a mesa.", "x": 54.0, "y": 36.3}, {"n": 2, "t": "L", "nome": "Perfis de LED de sobrepor", "txt": "", "x": 27.0, "y": 10.7}]}, {"id": "jantar", "name": "Jantar", "img": "img/p7m.jpg", "txt": "Mesa com canto alemão, parede de pedra lavada pelos spots e teto em papel de parede amadeirado.", "m": [{"n": 1, "t": "M", "nome": "Canto alemão", "txt": "Banco com 40 cm de profundidade.", "x": 69.0, "y": 74.2}, {"n": 2, "t": "M", "nome": "Mesa", "txt": "1,40 x 0,80 m.", "x": 56.6, "y": 57.1}, {"n": 3, "t": "M", "nome": "Cadeiras", "txt": "", "x": 60.5, "y": 70.3}, {"n": 4, "t": "M", "nome": "Parede de pedra", "txt": "Pedra, rock face ou papel de parede.", "x": 71.0, "y": 43.9}, {"n": 5, "t": "M", "nome": "Teto amadeirado", "txt": "Papel de parede.", "x": 42.3, "y": 20.0}, {"n": 6, "t": "M", "nome": "Cortinas", "txt": "", "x": 32.6, "y": 45.9}], "l": [{"n": 1, "t": "L", "nome": "Pendente", "txt": "", "x": 52.1, "y": 35.9}, {"n": 2, "t": "L", "nome": "Spots", "txt": "Lavam a parede de pedra.", "x": 70.0, "y": 24.4}]}, {"id": "gourmet", "name": "Canto gourmet", "img": "img/p9m.jpg", "txt": "Armários suspensos, prateleira iluminada, bancada em pedra sobre o armário inferior e nicho para a cervejeira.", "m": [{"n": 1, "t": "M", "nome": "Armários suspensos", "txt": "", "x": 44.3, "y": 23.4}, {"n": 2, "t": "M", "nome": "Prateleira", "txt": "", "x": 36.5, "y": 40.2}, {"n": 3, "t": "M", "nome": "Bancada em pedra", "txt": "Apoiada sobre o móvel.", "x": 45.6, "y": 59.8}, {"n": 4, "t": "M", "nome": "Armário inferior", "txt": "", "x": 35.8, "y": 80.1}, {"n": 5, "t": "M", "nome": "Cervejeira", "txt": "", "x": 54.8, "y": 74.2}, {"n": 6, "t": "M", "nome": "Teto amadeirado", "txt": "Papel de parede imitando madeira.", "x": 49.5, "y": 6.8}], "l": [{"n": 1, "t": "L", "nome": "Fita de LED dos armários", "txt": "Embaixo dos armários.", "x": 48.2, "y": 32.2}, {"n": 2, "t": "L", "nome": "Pendente", "txt": "Sobre a mesa de jantar.", "x": 72.9, "y": 36.3}]}, {"id": "corredor", "name": "Corredor", "img": "img/p10m.jpg", "txt": "Piso vinílico autocolante, trilho com spots e espelho oval no fim. As portas são pintadas de branco.", "m": [{"n": 1, "t": "M", "nome": "Piso vinílico", "txt": "Autocolante, bege acinzentado claro.", "x": 48.2, "y": 85.9}, {"n": 2, "t": "M", "nome": "Espelho oval", "txt": "", "x": 49.1, "y": 41.5}, {"n": 3, "t": "M", "nome": "Portas brancas", "txt": "Pintadas de branco.", "x": 40.7, "y": 48.8}], "l": [{"n": 1, "t": "L", "nome": "Trilho com spots", "txt": "", "x": 49.2, "y": 19.3}]}];
+const P=[{"k": "sofa", "z": "sala", "name": "Sofá em L com chaise", "desc": "Linho claro, assento profundo. No projeto: retrátil, com cerca de 1,00 m de profundidade fechado e 1,50 m aberto.", "med": "Até 2,50 m de largura", "q": "1", "o": [["https://www.madeiramadeira.com.br/sofa-modular-confort-5-lugares-com-chaise-255cm-bege-linho-568050276.html", "MadeiraMadeira · R$ 1.897,00", 0, "https://product-hub-prd.madeiramadeira.com.br/568050276/images/2a105cfa-f81f-41c1-bde8-6dba9c582bb49adab9bde1c10b3b04e87075bb.jpg"], ["https://www.madeiramadeira.com.br/sofa-ibiza-linho-bege-2-40m-chaise-lado-direito-ou-esquerdo-design-moderno-e-conforto-premium-885701321.html", "MadeiraMadeira · R$ 2.904,00", 0, "https://product-hub-prd.madeiramadeira.com.br/885701321/images/c87d4f20-64b1-42c6-b7d3-2f447112436a96df8093c726d87ba017cef139.jpg"], ["https://www.madeiramadeira.com.br/sofa-3-lugares-retratil-reclinavel-chaise-direito-258cm-bergen-f04-veludo-bege-lyam-decor-484668556.html", "MadeiraMadeira · R$ 5.530,68", 0, "https://product-hub-prd.madeiramadeira.com.br/484668556/images/70b3883e-f48a-40e1-8c11-70a2b1ce5548202603181524552624745304b9.jpg"]]}, {"k": "polt", "z": "sala", "name": "Poltrona orgânica", "desc": "Estofado claro em bouclê, com detalhe em madeira nas costas.", "med": "Aprox. 75 × 75 cm", "q": "1", "o": [["https://www.madeiramadeira.com.br/poltrona-riviera-organica-decorativa-sala-quarto-penteadeira-tecido-boucle-pes-em-madeira-macica-207179038.html", "MadeiraMadeira · R$ 759,90", 0, "https://product-hub-prd.madeiramadeira.com.br/207179038/images/07782171-a7c4-4432-9332-59c008e0ee285f92cd2d5fb53fc0ed076fc262.png"], ["https://www.madeiramadeira.com.br/poltrona-organica-pe-de-madeira-para-sala-confortavel-e-reforcada-boucle-362247815.html", "MadeiraMadeira · R$ 839,90", 0, "https://product-hub-prd.madeiramadeira.com.br/362247815/images/a909e945-e72f-4e34-8df0-af562ea48fc801798d18f8b5ff0b21a9291077.jpg"], ["https://www.madeiramadeira.com.br/poltrona-decorativa-organica-living-have-base-madeira-giratoria-boucle-off-white-desk-design-256419783.html", "MadeiraMadeira · R$ 1.561,99", 0, "https://product-hub-prd.madeiramadeira.com.br/256419783/images/3ff6db30-fb8e-4ae4-9f20-26c706febc220199e869standardresolution.jpg"]]}, {"k": "centro", "z": "sala", "name": "Mesa de centro", "desc": "Tampo em madeira com prateleira embaixo e base em metal.", "med": "Aprox. 90 × 50 cm", "q": "1", "o": [["https://www.madeiramadeira.com.br/mesa-de-centro-sala-industrial-retangular-ferro-e-madeira-cor-preto-309943202.html", "MadeiraMadeira · R$ 166,90", 0, "https://product-hub-prd.madeiramadeira.com.br/309943202/images/5fcd1061-302d-46dd-b863-fd586c9fd59b0950a8ccbe854f02d59049356f.png"], ["https://www.madeiramadeira.com.br/mesa-de-centro-industrial-retro-madeira-aco-york-marrom-726221.html", "MadeiraMadeira · R$ 542,47", 0, "https://product-hub-prd.madeiramadeira.com.br/726221/images/bec1dfba-1770-4f43-a04b-07abb2aba7dfc776a469794f0d8f5b6d304cd1.png"], ["https://www.madeiramadeira.com.br/mesa-de-centro-retangular-c-prateleira-93cm-pe-madeira-oslo-hanover-37961e-357370309.html", "MadeiraMadeira · R$ 608,90", 0, "https://product-hub-prd.madeiramadeira.com.br/357370309/images/279398bf-48be-4ceb-b4de-bca4e03eae015f1a5fffbed57665a6ec9f54e4.jpg"]]}, {"k": "lat", "z": "sala", "name": "Mesinhas laterais", "desc": "Tampos orgânicos em madeira com pés finos, ao lado do sofá.", "med": "Aprox. 40 a 50 cm", "q": "1 conjunto", "o": [["https://www.madeiramadeira.com.br/mesa-lateral-apoio-sofa-organica-chanfrado-pe-madeira-complementos-671427044.html", "MadeiraMadeira · R$ 384,97", 0, "https://product-hub-prd.madeiramadeira.com.br/671427044/images/119f8348-c02d-4fa1-8417-aabdf0661e7aoshanover1756233244200zoom.jpg"], ["https://www.madeiramadeira.com.br/mesa-lateral-organica-pe-madeira-complementos-518001425.html", "MadeiraMadeira · R$ 649,22", 0, "https://product-hub-prd.madeiramadeira.com.br/518001425/images/fac4f3cd-bb5a-4e30-b0af-42e5988abd69oshanover1756224474200zoom.jpg"], ["https://www.madeiramadeira.com.br/kit-mesa-de-centro-e-lateral-organica-pes-metal-dourado-nero-artesano-360776356.html", "MadeiraMadeira · R$ 1.729,90", 0, "https://product-hub-prd.madeiramadeira.com.br/360776356/images/502d6397-bdbd-4b43-9a5f-2994b5b96d15c7482673acc6f25b13d3818301.jpg"]]}, {"k": "tap", "z": "sala", "name": "Tapete claro", "desc": "Bege claro, com textura suave, embaixo do sofá e da mesa de centro.", "med": "2,00 × 2,50 m", "q": "1", "o": [["https://www.madeiramadeira.com.br/tapete-sala-bege-musgo-claro-estonado-geometrico-1-95x2-50-614154935.html", "MadeiraMadeira · R$ 745,20", 0, "https://product-hub-prd.madeiramadeira.com.br/614154935/images/a4be89eb-68af-45d9-9717-07e65cf1593ad5702e14d44ee6dcda626dcd3e.jpg"], ["https://www.madeiramadeira.com.br/tapete-para-sala-e-quarto-organico-bege-lagune-chenille-lumiere-200x250cm-319674029.html", "MadeiraMadeira · R$ 1.414,20", 0, "https://product-hub-prd.madeiramadeira.com.br/319674029/images/26ce4da3-326f-4ddb-b61e-74fe4427bb42ea27fd6b33887ed562ce5e3ba1.png"], ["https://www.madeiramadeira.com.br/tapete-origem-claro-200x250cm-tapetes-sao-carlos-689330881.html", "MadeiraMadeira · R$ 1.599,99", 0, "https://product-hub-prd.madeiramadeira.com.br/689330881/images/37d303be-1f8d-43dc-bb80-4ef4762afb59f4779166a78abe8336fe757c16.jpg"]]}, {"k": "rack", "z": "sala", "name": "Rack suspenso", "desc": "Aparador off-white embaixo da TV, com fita de LED embaixo. Pode ser pronto ou de marcenaria.", "med": "Aprox. 1,80 m", "q": "1", "o": [["https://www.madeiramadeira.com.br/rack-suspenso-santorini-180cm-com-2-gavetas-off-white-201982358.html", "MadeiraMadeira · R$ 609,08", 0, "https://product-hub-prd.madeiramadeira.com.br/201982358/images/c7bf0697-5e50-487c-b3e8-9b0a2d700f3c85422fb6ad815381286499off2.png"], ["https://www.madeiramadeira.com.br/rack-suspenso-oslo-para-tv-ate-75-polegadas-com-led-e-2-gavetas-off-white-708628127.html", "MadeiraMadeira · R$ 874,97", 0, "https://product-hub-prd.madeiramadeira.com.br/708628127/images/52830469-a357-4cce-8ec5-954ec5dacabbeoffwhite1795726374200zoom.jpg"], ["https://www.madeiramadeira.com.br/rack-para-tv-ate-75-polegadas-suspenso-com-led-e-3-gavetas-100-mdf-180cm-oslo-off-white-725250263.html", "MadeiraMadeira · R$ 1.014,97", 0, "https://product-hub-prd.madeiramadeira.com.br/725250263/images/1882ba83-b073-4f6a-83d1-394b37604dcaeoffwhite1793809912200zoom.jpg"]]}, {"k": "sapat", "z": "sala", "name": "Sapateira estreita", "desc": "Fininha, ao lado da TV, com portas basculantes.", "med": "Profundidade de até 25 cm", "q": "1", "o": [["https://www.madeiramadeira.com.br/sapateira-organizadora-de-sapato-basculante-hall-entrada-branco-176945320.html", "MadeiraMadeira · R$ 169,90", 0, "https://product-hub-prd.madeiramadeira.com.br/176945320/images/29f348d4-8e69-4323-81f5-fc27836dae1e4e1c2b83d4e2e3a919ac701998.jpg"], ["https://www.madeiramadeira.com.br/sapateira-3-portas-basculante-advantage-branco-batrol-430813659.html", "MadeiraMadeira · R$ 361,86", 0, "https://product-hub-prd.madeiramadeira.com.br/430813659/images/e2126d1a-a3cf-488e-9124-15a8d2d127bf645d111af9509ba38391622358.jpg"], ["https://www.madeiramadeira.com.br/sapateira-3-portas-basculante-branco-advantage-557860695.html", "MadeiraMadeira · R$ 524,97", 0, "https://product-hub-prd.madeiramadeira.com.br/557860695/images/960d66c0-40ba-467e-8470-cd3af0a8caa120726c6fa3cf702aa9de4380ab.jpg"]]}, {"k": "quad", "z": "sala", "name": "Quadros botânicos", "desc": "Par de quadros com folhagens em terracota e verde, acima do sofá.", "med": "Aprox. 45 × 34 cm cada", "q": "1 kit (2)", "o": [["https://www.madeiramadeira.com.br/kit-2-quadros-decorativos-boho-sol-folhas-terracota-45x34cm-com-vidro-madeira-branca-152842613.html", "MadeiraMadeira · R$ 215,88", 0, "https://product-hub-prd.madeiramadeira.com.br/152842613/images/383ab110-db22-4e2d-bf9d-83455a0cbaff0227077d10folhasterravota2.jpg"], ["https://www.madeiramadeira.com.br/kit-2-quadros-decorativos-boho-sol-folhas-terracota-33x24cm-madeira-preta-951219292.html", "MadeiraMadeira · R$ 131,88", 0, "https://product-hub-prd.madeiramadeira.com.br/951219292/images/bff898aa-9076-42e6-b674-3de96f6d4beab758bcf45ffolhasterravota2.jpg"], ["https://www.madeiramadeira.com.br/kit-2-quadros-decorativos-boho-flores-terracota-45x34cm-madeira-preta-801515906.html", "MadeiraMadeira · R$ 179,88", 0, "https://product-hub-prd.madeiramadeira.com.br/801515906/images/83fa2040-163f-4980-b856-b58243fdec95352ec6cdc3floresterracota2.jpg"]]}, {"k": "arv", "z": "sala", "name": "Quadro árvore da vida", "desc": "Peça redonda vazada, na parede ao lado do sofá.", "med": "Aprox. 60 a 80 cm", "q": "1", "o": [["https://www.madeiramadeira.com.br/quadro-de-parede-arvore-da-vida-raiz-decorativo-artesanal-minas-arte-propria-313408659.html", "MadeiraMadeira · R$ 407,08", 0, "https://product-hub-prd.madeiramadeira.com.br/313408659/images/1302d178-e10c-4f4d-8bac-27b334d42f3bbc4da2f050fccb3f5894cb000e.jpg"], ["https://www.madeiramadeira.com.br/quadro-decorativo-vazado-escultura-de-parede-arvore-da-vida-coracao-mdf-preto-3d-luxo-sala-453892500.html", "MadeiraMadeira · R$ 26,99", 0, "https://product-hub-prd.madeiramadeira.com.br/453892500/images/79c0a2c4-99e2-432d-84ba-65eec0af212df05cc47ae81a2ca943efc80eb1.png"], ["https://www.madeiramadeira.com.br/quadro-decorativo-arvore-da-vida-vazado-mdf-30cm-parede-sala-quarto-casal-mandala-madeira-enfeite-546534405.html", "MadeiraMadeira · R$ 26,99", 0, "https://product-hub-prd.madeiramadeira.com.br/546534405/images/9d7b1a5c-cfca-4d5a-be73-6532da35141c452454527b1a7eb1eaf8507b92.png"]]}, {"k": "vaso", "z": "sala", "name": "Vasos brancos decorativos", "desc": "Cerâmica branca de formas orgânicas, para a prateleira do ripado.", "med": "Variadas", "q": "1 kit", "o": [["https://www.madeiramadeira.com.br/kit-esculturas-vasos-decorativo-em-ceramica-branco-2-pecas-rio-home-677106051.html", "MadeiraMadeira · R$ 259,90", 0, "https://product-hub-prd.madeiramadeira.com.br/677106051/images/6bd34d27-a127-472b-bb3c-910c989723e248fa15eb43d7885eef77931579.jpg"], ["https://www.madeiramadeira.com.br/kit-esculturas-vasos-decorativo-em-ceramica-2-pecas-infinite-rio-home-386754921.html", "MadeiraMadeira · R$ 279,90", 0, "https://product-hub-prd.madeiramadeira.com.br/386754921/images/edef5f90-2cbd-4bb3-8d8f-3ce056b991bbb8028403cf64217d8235fb0bd4.jpg"], ["https://www.madeiramadeira.com.br/vaso-decorativo-em-ceramica-organico-branco-28-5cm-313368054.html", "MadeiraMadeira · R$ 261,90", 0, "https://product-hub-prd.madeiramadeira.com.br/313368054/images/ec1e91c5-2d7d-4b87-a005-2cbc8b63061fde1bff4fstandardresolution.jpg"]]}, {"k": "almof", "z": "sala", "name": "Almofadas", "desc": "Tons de verde, terracota e bege para o sofá.", "med": "45 a 50 cm", "q": "1 kit", "o": [["https://www.madeiramadeira.com.br/kit-3-capas-para-almofada-em-veludo-liso-quadrada-50x50-terracota-verde-e-bege-889134126.html", "MadeiraMadeira · R$ 126,60", 0, "https://product-hub-prd.madeiramadeira.com.br/889134126/images/fed4de60-d626-4789-86cc-33161b20ad33aterracotaverdeescuroebege.jpg"], ["https://www.madeiramadeira.com.br/kit-4-capas-de-almofadas-linho-lincoln-45x45cm-escolha-a-cor-terracota-541234027.html", "MadeiraMadeira · R$ 149,90", 0, "https://product-hub-prd.madeiramadeira.com.br/541234027/images/ac1d9cd6-1ec5-40c3-8fbb-de326b4ba462256760874kit4almofadasjpg2.jpg"], ["https://www.madeiramadeira.com.br/kit-3-capas-para-almofada-drapeada-quadrada-em-veludo-terracota-verde-escuro-e-bege-589492936.html", "MadeiraMadeira · R$ 128,80", 0, "https://product-hub-prd.madeiramadeira.com.br/589492936/images/0de0783c-63e8-4e63-b14e-c2fc78d30dc8aterracotaverdeescuroebege.jpg"]]}, {"k": "cort", "z": "jantar", "name": "Cortina de linho", "desc": "Tecido leve em tom areia, do teto ao chão.", "med": "Medir a janela no local", "q": "1", "o": [["https://www.madeiramadeira.com.br/cortina-tecido-linho-3-00m-de-largura-x-2-50m-de-altura-palha-para-sala-ou-quarto-709041792.html", "MadeiraMadeira · R$ 122,45", 0, "https://product-hub-prd.madeiramadeira.com.br/709041792/images/39aac292-7839-4233-afbd-2c3ad8e32ef67ecc1ef5015170790317palha3.jpg"], ["https://www.madeiramadeira.com.br/cortina-tecido-linho-3-00m-de-largura-x-2-30m-de-altura-areia-para-sala-ou-quarto-692198265.html", "MadeiraMadeira · R$ 108,09", 0, "https://product-hub-prd.madeiramadeira.com.br/692198265/images/b42671f1-1721-41a2-b2e5-e7abd09ad3ae8c9a8004c15170787911areia3.jpg"], ["https://www.madeiramadeira.com.br/cortina-linho-de-gaze-bege-280x200cm-sala-quarto-janela-fastlar-cortina-para-varao-403340181.html", "MadeiraMadeira · R$ 180,00", 0, "https://product-hub-prd.madeiramadeira.com.br/403340181/images/314e5014-7502-4fab-8816-30bf343137da05cefc85c249406f317d5c7af9.jpg"]]}, {"k": "mesa", "z": "jantar", "name": "Mesa de jantar", "desc": "Tampo claro com borda em madeira. As opções têm medidas próximas: confira no anúncio.", "med": "Projeto: 1,40 × 0,80 m", "q": "1", "o": [["https://www.madeiramadeira.com.br/mesa-de-jantar-tampo-laqueado-retangular-140x90-yara-off-white-luka-decor-681858834.html", "MadeiraMadeira · R$ 1.394,90", 0, "https://product-hub-prd.madeiramadeira.com.br/681858834/images/e1fcc8b6-d022-49f7-804d-53455283a0bb7bc3a6dab02455yaraokJMNNaN.jpg"], ["https://www.madeiramadeira.com.br/mesa-jantar-jade-retangular-120x90cm-tampo-chanfrado-off-white-base-madeira-macica-mel-244305494.html", "MadeiraMadeira · R$ 2.276,30", 0, "https://product-hub-prd.madeiramadeira.com.br/244305494/images/a15da910-e2c8-443a-8fcb-a15ae7e72dad19d2757add550cd4e6345904d6.png"], ["https://www.madeiramadeira.com.br/mesa-de-jantar-yara-retangular-tampo-laqueado-com-vidro-140x90-off-white-646346687.html", "MadeiraMadeira · R$ 2.574,99", 0, "https://product-hub-prd.madeiramadeira.com.br/646346687/images/b7bdb1f7-5769-4540-9b73-317afee30da9784e2319798f9415518952708a.jpg"]]}, {"k": "cad", "z": "jantar", "name": "Cadeiras de jantar", "desc": "Estofado off-white com encosto curvo e estrutura em madeira.", "med": "Aprox. 50 × 55 × 80 cm", "q": "3", "o": [["https://www.madeiramadeira.com.br/cadeira-de-sala-de-jantar-estofada-veiga-madeira-macica-linho-off-white-g78-gran-belo-cadeira-de-j-814314272.html", "MadeiraMadeira · R$ 554,85", 0, "https://product-hub-prd.madeiramadeira.com.br/814314272/images/48f75ae6-b283-4eef-a595-83b13383e931bbd0c09e1e46311cc40c9dffd5.jpg"], ["https://www.madeiramadeira.com.br/cadeira-de-jantar-estofada-elysia-conforto-anatomico-madeira-macica-linho-off-white-250510661.html", "MadeiraMadeira · R$ 629,90", 0, "https://product-hub-prd.madeiramadeira.com.br/250510661/images/59681f37-2aab-45f8-a5e8-06a9e8ed999d9ae643ed607593c8ca5406cfc5.jpg"], ["https://www.madeiramadeira.com.br/kit-4-cadeiras-valentina-madeira-macica-encosto-anatomico-em-linho-off-white-ideal-decor-646629374.html", "MadeiraMadeira · R$ 2.076,00", 0, "https://product-hub-prd.madeiramadeira.com.br/646629374/images/4c44163f-d283-49e5-a550-12ab24b61d3ce382e5d611fa4af3bcd388d64e.jpg"]]}, {"k": "pedra", "z": "jantar", "name": "Parede de pedra", "desc": "Alternativas mais baratas que a pedra natural: placas 3D autocolantes, papel de parede de pedra ou placas de pedra leve. Revestimento rock face também é uma opção.", "med": "Medir a parede no local", "q": "Conforme m²", "o": [["https://www.madeiramadeira.com.br/kit-50-placas-3d-revestimento-efeito-pedra-rustica-autocolante-50x25cm-painel-modular-decorativo-563663752.html", "MadeiraMadeira · placas 3D · R$ 390,00", 0, "https://product-hub-prd.madeiramadeira.com.br/563663752/images/9bdda403-884d-4368-b093-53f75d05bd3991c5a65961d365660f0d7ed53c.png"], ["https://www.madeiramadeira.com.br/papel-de-parede-adesivo-pedras-rusticas-em-tons-de-bege-5m-978157445.html", "MadeiraMadeira · papel de parede · R$ 69,90", 0, "https://product-hub-prd.madeiramadeira.com.br/978157445/images/7b85b025-67d3-4743-9a9e-c73e3a68954ca00715216159604pedrapd0083.jpg"], ["https://www.madeiramadeira.com.br/kit-8-unidades-de-revestimento-de-parede-pedra-leve-decorativa-3d-120cm-x-60cm-x-5cm-606045528.html", "MadeiraMadeira · pedra leve · R$ 2.151,03", 0, "https://product-hub-prd.madeiramadeira.com.br/606045528/images/67d8f18b-d3a4-4a0c-80cc-67f05af63afeba0a0740896cdb0770353aea64.jpg"]]}, {"k": "papmad", "z": "jantar", "name": "Papel de parede amadeirado", "desc": "Para o teto do jantar e do canto gourmet, imitando madeira clara.", "med": "Medir o teto no local", "q": "Conforme m²", "o": [["https://www.madeiramadeira.com.br/papel-de-parede-madeira-carvalho-clara-adesivo-autocolante-4452941.html", "MadeiraMadeira · R$ 59,00", 0, "https://product-hub-prd.madeiramadeira.com.br/4452941/images/e5ed5cec-cd16-4118-b948-66475b29892c60122850papeldeparedemadeiracarvalhoclaraadesivoautocolantemadeira42819701600x600.jpg"], ["https://www.madeiramadeira.com.br/papel-de-parede-estampa-madeira-bege-claro-autocolante-textura-949024984.html", "MadeiraMadeira · R$ 139,90", 0, "https://product-hub-prd.madeiramadeira.com.br/949024984/images/3eed2e9a-04c0-48d3-a3fb-ec9f25271e35peldeparedenovacoridvisual.png"], ["https://www.madeiramadeira.com.br/papel-de-parede-autocolante-madeira-ripada-carvalho-adesivo-4452944.html", "MadeiraMadeira · R$ 59,00", 0, "https://product-hub-prd.madeiramadeira.com.br/4452944/images/94ecf2eb-8cdd-458f-939b-1a4e5a7a573613188975papeldeparedeadesivomadeiraripadacarvalhoautocolantemadeira43019702600x600.jpg"]]}, {"k": "cerv", "z": "gourmet", "name": "Cervejeira", "desc": "Preta, embaixo da bancada do canto gourmet. Como fica embutida, prefira um modelo de embutir ou deixe ventilação.", "med": "Conferir a altura do nicho", "q": "1", "o": [["https://www.madeiramadeira.com.br/cervejeiro-de-embutir-top-light-in-100-82-litros-porta-invertida-preto-fosco-220v-venax-226777664.html", "MadeiraMadeira · R$ 3.868,00", 0, "https://product-hub-prd.madeiramadeira.com.br/226777664/images/7db12a0a-dbb1-44d2-9776-a352b6c899e47366e746standardresolution.jpg"], ["https://www.madeiramadeira.com.br/cervejeira-midea-82-litros-mdrx150-preta-frost-free-5-modos-exclusivos-354698012.html", "MadeiraMadeira · R$ 2.399,00", 0, "https://product-hub-prd.madeiramadeira.com.br/354698012/images/791096ec-8927-42f9-8cd6-af57ba0f1553134ab1cba4e516ee2453603c23.jpg"], ["https://www.madeiramadeira.com.br/cervejeiro-blue-light-100-82-litros-preto-fosco-127v-venax-697111413.html", "MadeiraMadeira · R$ 2.698,00", 0, "https://product-hub-prd.madeiramadeira.com.br/697111413/images/437ed6d5-d9ad-4ffe-84a3-5cb2c6ab5b2c7211c05fstandardresolution.jpg"]]}, {"k": "oval", "z": "corredor", "name": "Espelho oval dourado", "desc": "No fim do corredor, com moldura fina dourada.", "med": "Aprox. 100 × 30 cm ou maior", "q": "1", "o": [["https://www.madeiramadeira.com.br/espelho-oval-com-moldura-aluminio-dourada-100x30cm-884440288.html", "MadeiraMadeira · R$ 369,00", 0, "https://product-hub-prd.madeiramadeira.com.br/884440288/images/a3dceddb-6209-48e9-8fdf-6e2b14190dc780349MLB78789413787082024F.jpg"]]}, {"k": "piso", "z": "corredor", "name": "Piso vinílico autocolante", "desc": "Bege claro acinzentado, só no corredor.", "med": "Medir o corredor no local", "q": "Conforme m²", "o": [["https://www.madeiramadeira.com.br/piso-vinilico-vinile-bege-claro-813570082.html", "MadeiraMadeira · R$ 139,90", 0, "https://product-hub-prd.madeiramadeira.com.br/813570082/images/e29f1679-09fa-4c4e-be5a-0dace78cc6ab69252866686475526dfe50c670.jpg"], ["https://www.madeiramadeira.com.br/piso-vinilico-madeira-falsa-autocolante-adesivo-1m2-decoracao-sala-estar-quarto-cozinha-copa-banheir-633006224.html", "MadeiraMadeira · R$ 153,50", 0, "https://product-hub-prd.madeiramadeira.com.br/633006224/images/6187e7f3-a0b6-47b8-b277-b3946b7e047820251204154438726228a797af.jpg"], ["https://www.madeiramadeira.com.br/piso-vinilico-autocolante-adesivo-chao-madeira-falsa-1m2-sala-estar-obra-quarto-cozinha-banheiro-cop-198147623.html", "MadeiraMadeira · R$ 143,55", 0, "https://product-hub-prd.madeiramadeira.com.br/198147623/images/4a2b4c8d-41a6-4708-a901-085e8828027c202512041629093b24132add08.jpg"]]}, {"k": "pend", "z": "luminarias", "name": "Pendente de globos", "desc": "Haste dourada com globos de vidro branco, sobre a mesa de jantar.", "med": "Aprox. 80 a 100 cm", "q": "1", "o": [["https://www.madeiramadeira.com.br/lustre-pendente-figo-ouro-3-globos-esfera-de-vidro-branco-364637328.html", "MadeiraMadeira · R$ 135,00", 0, "https://product-hub-prd.madeiramadeira.com.br/364637328/images/d8d0a859-ba33-49e9-a831-680e85f41d50b3dbda2dstandardresolution.jpg"], ["https://www.madeiramadeira.com.br/lustre-pendente-figo-preto-dourado-4-globos-esfera-de-vidro-branco-4673200.html", "MadeiraMadeira · R$ 607,95", 0, "https://product-hub-prd.madeiramadeira.com.br/4673200/images/9b654621-b5d6-4c7d-a1f6-5692e3248f9e37555633lustrependentefigopretodourado4globosesferadevidrobranco4262012br12581600x600.jpg"], ["https://www.madeiramadeira.com.br/lustre-pendente-figo-branco-dourado-6-globos-esfera-de-vidro-branco-204463874.html", "MadeiraMadeira · R$ 670,00", 0, "https://product-hub-prd.madeiramadeira.com.br/204463874/images/0be8c4ea-7d6b-4315-9fa6-6a1bef5444f6fc78d171258cc1939e28ed519c.jpg"]]}, {"k": "perfil", "z": "luminarias", "name": "Perfil de LED de sobrepor", "desc": "Linhas de luz no teto da sala, sem precisar rebaixar o gesso.", "med": "Conforme projeto", "q": "Conforme metragem", "o": [["https://www.madeiramadeira.com.br/perfil-sobrepor-para-fita-led-2-metros-aluminio-difusor-leitoso-3526700.html", "MadeiraMadeira · R$ 74,90", 0, "https://product-hub-prd.madeiramadeira.com.br/3526700/images/b9a29b87-a784-4253-9edb-812fb6b1d430rleitososku60831401600x600.jpg"], ["https://www.madeiramadeira.com.br/luminaria-led-save-energy-compact-linear-de-sobrepor-18w-bivolt-branco-3000k-luz-amarela-223622277.html", "MadeiraMadeira · R$ 145,90", 0, "https://product-hub-prd.madeiramadeira.com.br/223622277/images/194234bb-eba4-45f1-8a69-20398e78eff7906d0SELUMILINEARSOB18W811.jpg"]]}, {"k": "fita", "z": "luminarias", "name": "Fita de LED 3000K", "desc": "Luz quente embaixo do aparador, na prateleira do ripado, embaixo dos armários do gourmet e em volta do forro terracota.", "med": "Conforme projeto", "q": "Conforme metragem", "o": [["https://www.madeiramadeira.com.br/kit-fita-led-5050-branco-quente-3500k-com-silicone-rolo-5-metros-12v-fonte-2-5ap-3637474.html", "MadeiraMadeira · R$ 44,99", 0, "https://product-hub-prd.madeiramadeira.com.br/3637474/images/0b740910-499b-4760-9d39-1b9c8b5836172vfonte25ap77813551600x600.jpg"], ["https://www.madeiramadeira.com.br/kit-fita-led-3528-120-leds-5-metros-sequencial-24v-branco-quente-3000k-fonte-5a-525414432.html", "MadeiraMadeira · R$ 189,99", 0, "https://product-hub-prd.madeiramadeira.com.br/525414432/images/9b7e89e1-589a-4ede-99a7-5f91d51adabe35440349a08019d95fe815676c.png"], ["https://www.madeiramadeira.com.br/kit-fita-led-sequencial-234-leds-12v-5-metros-3000k-fonte-208908763.html", "MadeiraMadeira · R$ 199,00", 0, "https://product-hub-prd.madeiramadeira.com.br/208908763/images/779c6951-a20a-4dd7-9039-17d7efeb6c3f74850f715326178153img5220.jpeg"]]}, {"k": "plafon", "z": "luminarias", "name": "Plafon redondo de sobrepor", "desc": "Luz geral no forro terracota da sala.", "med": "Aprox. 18 a 22 cm", "q": "Conforme projeto", "o": [["https://www.madeiramadeira.com.br/plafon-led-sobrepor-18w-redondo-3000k-branco-quente-bivolt-unidade-292648296.html", "MadeiraMadeira · R$ 23,40", 0, "https://product-hub-prd.madeiramadeira.com.br/292648296/images/cbff7a66-422e-49f3-8090-d6ca72fa63120bf8c566db0da037f471ee0482.jpg"], ["https://www.madeiramadeira.com.br/plafon-de-sobrepor-redondo-branco-22cm-led-18w-3000k-bivolt-385296142.html", "MadeiraMadeira · R$ 111,94", 0, "https://product-hub-prd.madeiramadeira.com.br/385296142/images/c04d6a36-52dc-49da-bd99-8eeaa8c2847f59596bedf28fe980b0779b05a2.jpg"], ["https://www.madeiramadeira.com.br/plafon-led-sobrepor-18w-redondo-3000k-branco-quente-bivolt-kit-com-5-un-383747012.html", "MadeiraMadeira · R$ 111,94", 0, "https://product-hub-prd.madeiramadeira.com.br/383747012/images/955f6544-6ff9-488d-b908-f9e8825d67d7dd295473standardresolution.jpg"]]}, {"k": "spotq", "z": "luminarias", "name": "Spot para os quadros", "desc": "Direcionável, iluminando os quadros acima do sofá.", "med": "Conforme projeto", "q": "1 ou 2", "o": [["https://www.madeiramadeira.com.br/spot-sobrepor-redondo-branco-direcionavel-10cm-led-15w-3000k-bivolt-embu-led-253706947.html", "MadeiraMadeira · R$ 69,90", 0, "https://product-hub-prd.madeiramadeira.com.br/253706947/images/ddc706f0-6390-4e77-b888-103b9b92a873b167f747c86aaf2012e9f87db4.jpg"], ["https://www.madeiramadeira.com.br/spot-sobrepor-redondo-branco-direcionavel-12cm-led-20w-3000k-bivolt-embu-led-609395922.html", "MadeiraMadeira · R$ 89,00", 0, "https://product-hub-prd.madeiramadeira.com.br/609395922/images/3fe81118-e08c-4d44-8f87-d6b132d05d59b167f747c86aaf2012e9f87db4.jpg"], ["https://www.madeiramadeira.com.br/kit-4-spot-sobrepor-teto-beiral-para-lampada-dicroica-branco-direcionavel-4-lampadas-led-3000k-416929116.html", "MadeiraMadeira · R$ 209,90", 0, "https://product-hub-prd.madeiramadeira.com.br/416929116/images/a112979b-2978-4bef-a7b7-2168a2308f73ackit4spotssobreporbranco.webp"]]}, {"k": "spotj", "z": "luminarias", "name": "Spots do jantar", "desc": "Lavam a parede de pedra. Sem forro de gesso, use spots de sobrepor.", "med": "Conforme projeto", "q": "2", "o": [["https://www.madeiramadeira.com.br/spot-led-embutir-quadrado-8w-3000k-branco-blumenau-100771599.html", "MadeiraMadeira · R$ 21,90", 0, "https://product-hub-prd.madeiramadeira.com.br/100771599/images/cf79c0dc-8c3c-4671-aada-133dc0e5dcfcado8w3000kbrancoblumenau01.png"], ["https://www.madeiramadeira.com.br/kit-spot-led-embutir-quadrado-6w-3000k-branco-5-unidades-530382961.html", "MadeiraMadeira · R$ 21,90", 0, "https://product-hub-prd.madeiramadeira.com.br/530382961/images/88514c17-8308-46f1-8ceb-6b8f149c9b4b6e4c6437standardresolution.jpg"], ["https://www.madeiramadeira.com.br/spot-de-embutir-quadrado-branco-11-3cm-led-12w-3000k-bivolt-898672944.html", "MadeiraMadeira · R$ 21,90", 0, "https://product-hub-prd.madeiramadeira.com.br/898672944/images/cab599c3-bc04-45b4-8bea-5f6384587d8080c20a0bf3260230ca8ed3781b.jpg"]]}, {"k": "trilho", "z": "luminarias", "name": "Trilho com spots", "desc": "Trilho preto com spots no corredor.", "med": "1 m", "q": "1", "o": [["https://www.madeiramadeira.com.br/trilho-eletrificado-1-metro-preto-com-3-spots-10w-direcionaveis-3000k-bivolt-abs-kit-pronto-para-ins-994930962.html", "MadeiraMadeira · R$ 69,90", 0, "https://product-hub-prd.madeiramadeira.com.br/994930962/images/9c463fda-1d5a-43fa-a0a8-4e62de61181c5af17673580dfb5043ae1b7703.jpg"], ["https://www.madeiramadeira.com.br/kit-trilho-eletrificado-1m-3-spots-mr16-gu10-nordecor-preto-606283731.html", "MadeiraMadeira · R$ 89,90", 0, "https://product-hub-prd.madeiramadeira.com.br/606283731/images/6fe5d111-7269-47d0-8d6f-5a57907f01cb0641bcd7standardresolution.jpg"], ["https://www.madeiramadeira.com.br/kit-3-spot-longo-led-mr16-para-trilho-eletrificado-preto-3000k-quente-952739242.html", "MadeiraMadeira · R$ 152,90", 0, "https://product-hub-prd.madeiramadeira.com.br/952739242/images/310d3c36-9737-4e51-9cee-442b4e3a91c8037619abstandardresolution.jpg"]]}];
+const CORES=[["Broto de Feijão", "#d1c7c1", "A maior parte das paredes", "Suvinil", "https://www.suvinil.com.br/cores/broto-de-feijao-b165"], ["Terracota", "#b0623f", "Ondas pintadas e forro rebaixado da sala", "Suvinil", "https://www.suvinil.com.br/cores/terracota-r118"], ["Camelo", "#a88b72", "Parede nova em gesso (sugestão: bege escuro, puxado para o marrom)", "Suvinil", ""], ["Branco", "#f8f7f3", "Todas as portas, pintadas de branco", "Pintura", ""]];
+const ACAB=[["Parede de pedra", "img/pedra.jpg", "Pedra, rock face, placas 3D ou papel de parede, no jantar"], ["Teto amadeirado", "img/madeira.jpg", "Papel de parede imitando madeira, no jantar e no gourmet"], ["Piso vinílico", "img/piso.jpg", "Autocolante, bege claro acinzentado, no corredor"], ["Ripado", "img/ripado.jpg", "Ao lado da TV, com prateleira iluminada"]];
+const AMB=[["img/p2.jpg", "Sala e jantar", "A sala se abre para o jantar junto à janela, com terracota, madeira e linho claro."], ["img/p1.jpg", "Sala: TV e poltrona", "Onda pintada em terracota, painel em pedra na TV e ripado com prateleira iluminada."], ["img/p3.jpg", "Sofá e espelho meia-lua", "Forro terracota com LED indireto e quadros iluminados pelo spot."], ["img/p4.jpg", "A sala vista da entrada", "O forro curvo acompanha o sofá em L."], ["img/p5.jpg", "TV, ripado e poltrona", "Sapateira estreita ao lado da TV e perfis de LED de sobrepor no teto."], ["img/p7.jpg", "Jantar com canto alemão", "Parede de pedra, pendente de globos e teto amadeirado."], ["img/p8.jpg", "Mesa e parede de pedra", "Os spots lavam a pedra e destacam a textura."], ["img/p6.jpg", "Do jantar ao canto gourmet", "Armários em madeira clara, bancada em pedra e cervejeira."], ["img/p9.jpg", "Canto gourmet", "Prateleira com fita de LED embaixo dos armários suspensos."], ["img/p10.jpg", "Corredor", "Trilho com spots e espelho oval no fim."]];
+const $=s=>document.querySelector(s);
+let done={};try{done=JSON.parse(localStorage.getItem('ncp-done')||'{}')}catch(e){}
+let filt='todos';
+$('#pal').innerHTML=CORES.map(c=>`<div class="sw"><div class="c" style="background:${c[1]}"></div><div class="t"><h3>${c[0]}</h3><div class="cod">${c[3]}</div>${c[2]}${c[4]?`<br><a href="${c[4]}" target="_blank" rel="noopener">Ver a cor</a>`:''}</div></div>`).join('');
+$('#mdf').innerHTML=ACAB.map(c=>`<div class="sw"><div class="c" style="background:url(${c[1]}) center/cover"></div><div class="t"><h3>${c[0]}</h3>${c[2]}</div></div>`).join('');
+$('#gal').innerHTML=AMB.map(a=>`<figure class="slide"><img src="${a[0]}" alt="Render: ${a[1]}" loading="lazy"><figcaption><h3>${a[1]}</h3><p>${a[2]}</p></figcaption></figure>`).join('');
+const gal=$('#gal');const step=d=>gal.scrollBy({left:d*gal.clientWidth*.8,behavior:'smooth'});
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+const gtop=()=>{const im=gal.querySelector('img');if(im&&im.offsetHeight)gal.parentNode.style.setProperty('--gt',(im.offsetTop+im.offsetHeight/2)+'px')};gal.querySelectorAll('img').forEach(i=>i.addEventListener('load',gtop));addEventListener('resize',gtop);gtop();
+gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const ZN={sala:'Sala',jantar:'Jantar',gourmet:'Canto gourmet',corredor:'Corredor',luminarias:'Luminárias'};
+const zname=id=>ZN[id]||id;
+function showZone(id){
+ const z=ZONES.find(z=>z.id===id);
+ document.querySelectorAll('#zones button').forEach(b=>b.classList.toggle('on',b.dataset.z===id));
+ $('#zimg').src=z.img;$('#zimg').alt='Imagem numerada: '+z.name;
+ const li=(a,c)=>a.map(x=>`<li><b class="${c}">${x.n}</b><span>${x.nome}${x.txt?` <span style="opacity:.75">· ${x.txt}</span>`:''}</span></li>`).join('');
+ $('#zpanel').innerHTML=`<h3>${z.name}</h3><p>${z.txt}</p><div class="legs"><div><h4>Mobiliário e acabamentos</h4><ol>${li(z.m,'')}</ol></div><div><h4 class="luz">Luminárias</h4><ol>${li(z.l,'luz')}</ol></div></div>`;
+}
+$('#zones').innerHTML=ZONES.map(z=>`<button data-z="${z.id}">${z.name}</button>`).join('');
+document.querySelectorAll('#zones [data-z]').forEach(b=>b.onclick=()=>showZone(b.dataset.z));
+showZone('sala');
+function render(){
+ const zs=['todos',...new Set(P.map(p=>p.z))];
+ const n=P.filter(p=>done[p.k]).length;
+ $('#filters').innerHTML=zs.map(z=>`<button class="chip${z===filt?' on':''}" data-f="${z}">${z==='todos'?'Todos os itens':zname(z)}</button>`).join('')+`<div class="prog"><span>${n} de ${P.length} já comprados</span><span class="meter"><i style="width:${n/P.length*100}%"></i></span></div>`;
+ const list=P.filter(p=>filt==='todos'||p.z===filt);
+ const cardHtml=p=>{
+  const pics=p.o.map((o,i)=>`<a href="${o[0]}" target="_blank" rel="noopener"><img src="${o[3]}" alt="${p.name}, opção ${i+1}" loading="lazy" referrerpolicy="no-referrer"><span class="op">Opção ${i+1}</span></a>`).join('');
+  return `<article class="card${done[p.k]?' done':''}"><div class="picwrap"><div class="pics" data-k="${p.k}">${pics}</div>${p.o.length>1?`<button class="arr l" data-dir="-1" data-k="${p.k}" aria-label="Foto anterior" disabled>‹</button><button class="arr r" data-dir="1" data-k="${p.k}" aria-label="Próxima foto">›</button>`:''}</div>${p.o.length>1?`<div class="dots" id="d-${p.k}">${p.o.map((_,i)=>`<b class="${i?'':'on'}"></b>`).join('')}</div>`:''}
+  <div class="body"><span class="zone">${zname(p.z)}</span><h3>${p.name}</h3><p class="desc">${p.desc}</p>
+  <div class="facts"><span><b>Quant.</b> ${p.q}</span><span><b>Medidas</b> ${p.med}</span></div>
+  <div class="buy">${p.o.map((o,i)=>`<a href="${o[0]}" target="_blank" rel="noopener">Verificar ${i+1}<small>${o[1]}</small></a>`).join('')}</div>
+  <label class="check"><input type="checkbox" data-done="${p.k}"${done[p.k]?' checked':''}> Já compramos este item</label></div></article>`};
+ const main=list.filter(p=>p.z!=='luminarias');const lum=list.filter(p=>p.z==='luminarias');
+ const lumHead=lum.length&&filt==='todos'?`<div style="grid-column:1/-1;padding:28px 0 4px;border-top:2px solid var(--line)"><h2 style="font-size:clamp(24px,3vw,36px)">Luminárias</h2><p class="lead" style="margin:4px 0 0">Iluminação para o projeto. Confirme potência e quantidade com o eletricista.</p></div>`:'';
+ $('#grid').innerHTML=(main.map(cardHtml).join('')+lumHead+lum.map(cardHtml).join(''))||'<p class="empty">Nenhum item nesta categoria.</p>';
+ document.querySelectorAll('.pics').forEach(s=>s.addEventListener('scroll',()=>{const i=Math.round(s.scrollLeft/s.clientWidth),n=s.children.length;document.querySelectorAll('#d-'+s.dataset.k+' b').forEach((b,j)=>b.classList.toggle('on',j===i));const w=s.parentNode;w.querySelector('.arr.l')?.toggleAttribute('disabled',i<=0);w.querySelector('.arr.r')?.toggleAttribute('disabled',i>=n-1)},{passive:true}));
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filt=b.dataset.f;render()}});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.arr');if(!b)return;const s=b.parentNode.querySelector('.pics');s.scrollBy({left:+b.dataset.dir*s.clientWidth,behavior:'smooth'})});
+$('#grid').addEventListener('change',e=>{const k=e.target.dataset.done;if(!k)return;done[k]=e.target.checked;try{localStorage.setItem('ncp-done',JSON.stringify(done))}catch(_){}render()});
+render();
+}
+</script>
+<style id="tela">
+/* AJUSTE DE TELA: escala reduzida para caber em notebook 15" */
+html{font-size:13px}
+.band{padding-block:clamp(24px,3.2vw,48px)}
+.nav{padding-inline:max(4vw,14px)}.nav .wrap{padding-inline:0}
+.hero .in{padding-inline:0;width:calc(100% - 2*max(4vw,14px))}
+.hero{min-height:min(78vh,620px)}
+.hero h1{font-size:clamp(36px,6vw,72px)}
+h2{font-size:clamp(24px,3.4vw,38px)}
+.plan{max-width:100%}
+.zpanel img{aspect-ratio:16/7}
+.slide{flex:0 0 min(86%,820px)}
+.slide img{max-height:none;min-height:unset}
+.cmp{max-height:calc(100vh - 160px)}
+.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));max-width:none;margin-inline:0;gap:14px}
+.pal .sw{text-align:left}.sw .c{height:72px}.sw .t{padding:12px 14px 14px;font-size:13px}.sw h3{font-size:18px}
+.subt{text-align:left}
+#cores .subt+.lead{text-align:left!important;margin-left:0!important}
+.prs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card h3{font-size:19px}
+.pics img{aspect-ratio:4/3}
+@media(max-width:700px){.prs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.prs{grid-template-columns:minmax(0,1fr)}}
+
+
+/* depois de rolar até o fim, tudo fica parado */
+.parado .folhas{opacity:0;transition:opacity 1.2s}
+.parado .folhas svg,.parado .carta figure img,.parado .hot::before,.parado .spin,.parado .dots::after{animation:none!important}
+.parado .hot::before{opacity:0}
+/* lista de compras: cartões parados, sem pulos */
+#grid .card,#grid .card:hover{transform:none!important;transition:opacity .3s!important;animation:none!important}
+#grid .card:hover{box-shadow:none}
+</style>
+<script>
+{
+const R=document.documentElement;R.classList.add('js-anim');
+const ok='IntersectionObserver' in window;
+const PX=new Map();
+const io=ok?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){(PX.get(e.target)||[e.target]).forEach(x=>x.classList.add('in'));PX.delete(e.target);io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
+const watch=(el,px)=>{if(!ok){el.classList.add('in');return}px=px||el;if(!PX.has(px)){PX.set(px,[]);io.observe(px)}PX.get(px).push(el)};
+const mark=(sel,cls,step,max,px)=>document.querySelectorAll(sel).forEach((el,i)=>{if(el.classList.contains('rv'))return;el.classList.add('rv');if(cls)cls.split(' ').forEach(c=>el.classList.add(c));if(step)el.style.setProperty('--d',Math.min(i%(max||99),max||99)*step+'s');if(el.classList.contains('pop'))el.style.setProperty('--rot',(i%2?3:-3)+'deg');watch(el,px?px(el):null)});
+mark('section .hand:not(.zpanel .hand), footer .hand','',0,0,e=>e.nextElementSibling||e.parentElement);
+mark('section h2, footer h2');
+mark('section .lead, .subt');
+mark('.carta .txt p, .carta .assin','',.12);
+mark('.carta figure','r');
+mark('.plan','l');mark('.zones, .zpanel','r');
+mark('.galnav');mark('.slide','r',.15,0,e=>e.parentElement);
+
+mark('.toolbar');
+mark('.sw','pop',.1,6);
+mark('.mood > img','l');mark('.mood > div','r');
+mark('.exec-box','zoom');mark('.pr','',.08);
+mark('.foot > div','',.15);mark('.disc');
+document.querySelectorAll('.hot').forEach((b,i)=>b.style.setProperty('--i',i));
+const cards=()=>{return;const n=document.querySelectorAll('#grid .card:not(.rv)');let k=0;n.forEach(c=>{c.classList.add('rv','pop');c.style.setProperty('--rot',(k%2?2:-2)+'deg');c.style.setProperty('--d',(k%3)*.1+'s');k++;watch(c)})};
+cards();
+const g=document.getElementById('grid');if(g)new MutationObserver(cards).observe(g,{childList:true});
+/* folhas caindo no topo */
+const h=document.querySelector('.hero');
+if(h){const cs=['#a9b67a','#839780','#c2a17c','#e9d3b1','#6f7d45'];let f='';for(let i=0;i<9;i++){f+=`<svg viewBox="0 0 40 40" style="left:${6+i*11}%;--s:${18+(i*7)%20}px;--t:${11+(i*5)%9}s;--w:${-(i*1.7)}s" aria-hidden="true"><path d="M20 2C8 10 4 24 20 38 36 24 32 10 20 2Z" fill="${cs[i%5]}"/><path d="M20 6V36" stroke="rgba(0,0,0,.18)" stroke-width="1.4"/></svg>`}h.insertAdjacentHTML('beforeend',`<div class="folhas">${f}</div>`)}
+/* trilha de progresso e leve parallax */
+document.body.insertAdjacentHTML('afterbegin','<div id="trail" aria-hidden="true"></div>');
+const t=document.getElementById('trail'),hi=document.querySelector('.hero img');let tk=false;
+let par=false;const up=()=>{tk=false;const y=scrollY,m=document.documentElement.scrollHeight-innerHeight;if(!par&&m>0&&y>=m-40){par=true;R.classList.add('parado');if(hi)hi.style.translate=''}if(par){t.style.transform='scaleX(1)';return}t.style.transform=`scaleX(${m>0?y/m:0})`;if(hi&&y<innerHeight*1.2)hi.style.translate=`0 ${y*.3}px`};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(up)}},{passive:true});up();
+}
+</script>
+</body>
+</html>
